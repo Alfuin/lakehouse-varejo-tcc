@@ -1,0 +1,4 @@
+# Geração de dados usa apenas a biblioteca padrão.
+# Dependências dos experimentos (fixar versões validadas em 2027):
+# pyspark==4.1.*
+# delta-spark==4.5.*

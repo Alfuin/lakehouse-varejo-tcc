@@ -1,0 +1,17 @@
+# Ambiente local do TCC — Spark com Delta Lake e Apache Iceberg.
+# TODO(2027): fixar imagens/versões validadas (Spark 4.1, Delta 4.5.0,
+# Iceberg 1.12.0) e adicionar catálogo (ex.: Nessie ou JDBC) para o Iceberg.
+services:
+  spark:
+    image: apache/spark:4.1.0
+    container_name: lakehouse-spark
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.master.Master"]
+    ports:
+      - "8080:8080"   # UI do master
+      - "7077:7077"   # porta do master
+    volumes:
+      - ./data:/data
+      - ./src:/src
+      - ./benchmarks:/benchmarks
+    environment:
+      - SPARK_MODE=master
