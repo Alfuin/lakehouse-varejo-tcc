@@ -30,6 +30,28 @@ local (filesystem ou MinIO), para comparação justa.
 - **Dados:** sintéticos, gerados com seed fixa, para qualquer pessoa reproduzir
   os experimentos.
 
+## Ideia a considerar: Vercel e Supabase como camadas complementares
+
+Registrado em 28/12/2026 como possibilidade a avaliar, sem compromisso de uso.
+A regra de desenho: essas plataformas **não** entram no núcleo do lakehouse,
+para não enfraquecer a proposta de arquitetura aberta e reproduzível.
+
+- **Vercel (apresentação):** dashboard web com os resultados dos benchmarks
+  (gráficos Delta vs Iceberg, tempos, tamanhos de arquivo). Diferencial para a
+  apresentação à banca, sem interferir no experimento.
+- **Supabase (resultados):** Postgres gerenciado para guardar as métricas de
+  cada execução do benchmark; o dashboard lê daí.
+- **Supabase como catálogo do Iceberg (avaliar com cautela):** o Iceberg aceita
+  catálogo JDBC em Postgres, então seria tecnicamente possível. Porém adiciona
+  dependência externa e latência a um experimento que deve ser reproduzível
+  offline — risco de a banca questionar se a arquitetura para sem o serviço.
+  Tendência: não usar como peça central.
+- **Núcleo permanece aberto e local:** Spark, Delta Lake, Iceberg e
+  armazenamento (filesystem/MinIO) rodando com Docker, sem fornecedor.
+
+Síntese da ideia: núcleo aberto e local + Supabase só para resultados +
+Vercel só para o dashboard.
+
 ## Limitações conhecidas
 
 - Ambiente de nó único: resultados de desempenho são relativos (Delta vs
